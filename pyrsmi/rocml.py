@@ -850,6 +850,7 @@ def smi_initialize():
                 lib_load_lock.acquire()
                 _rocm_lib_refcount += 1
                 lib_load_lock.release()
+                _load_rocm_library()
                 return
             else:
                 # amdsmi package init worked but no GPUs found
